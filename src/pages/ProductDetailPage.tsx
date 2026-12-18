@@ -96,7 +96,7 @@ export default function ProductDetailPage() {
           </ul>
           <p className="detail-viz-note">
             {product.category === "sanding"
-              ? "전 · 후 이미지는 트레이에 담긴 실제 작업 사진입니다."
+              ? "가공 전은 실제 부품 사진, 가공 후는 같은 부품에 샌딩 결과를 적용한 예상 이미지입니다."
               : `3D 화면은 ${product.photos ? "실제 장비 사진과 " : ""}제공 자료를 참고해 만든 웹용 시각화이며, 정밀 CAD 형상 · 치수와는 차이가 있을 수 있습니다.`}
           </p>
         </div>

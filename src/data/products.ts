@@ -205,16 +205,16 @@ export const products: Product[] = [
       { label: "부가 작업", value: "도막 · 도금 제거, 재도금 전처리" },
       { label: "주요 분야", value: "방산 · 광학 · 전장 · 모터 · 자동화 설비" },
     ],
-    specNote: "전 · 후 이미지는 실제 작업 사진입니다. 결과는 소재와 연마재 조건에 따라 달라질 수 있습니다.",
+    specNote: "가공 전은 실제 부품 사진이며, 가공 후는 같은 부품에 샌딩 결과를 적용한 예상 이미지입니다. 결과는 소재와 연마재 조건에 따라 달라질 수 있습니다.",
     beforeAfter: [
       {
-        id: "valve-body",
-        label: "알루미늄 밸브 바디",
-        before: publicAsset("images/products/sanding/valve-before.jpg"),
-        after: publicAsset("images/products/sanding/valve-after.jpg"),
-        beforeDetail: publicAsset("images/products/sanding/valve-before-detail.jpg"),
-        afterDetail: publicAsset("images/products/sanding/valve-after-detail.jpg"),
-        note: "절삭 가공 직후 공구 자국과 번쩍이는 반사가 그대로 보이던 표면이, 샌딩 후 지문 · 미세 흠집이 드러나지 않는 균일한 무광 질감으로 바뀝니다.",
+        id: "bracket",
+        label: "알루미늄 브래킷 (50 × 28 × 30 mm)",
+        before: publicAsset("images/products/sanding/bracket-before.jpg"),
+        after: publicAsset("images/products/sanding/bracket-after.jpg"),
+        beforeDetail: publicAsset("images/products/sanding/bracket-before-detail.jpg"),
+        afterDetail: publicAsset("images/products/sanding/bracket-after-detail.jpg"),
+        note: "절삭 가공 직후 공구 자국과 무지갯빛 반사가 그대로 보이던 표면이, 샌딩 후 지문 · 미세 흠집이 드러나지 않는 균일한 무광 질감으로 바뀝니다.",
       },
     ],
     handledItems: [
@@ -228,9 +228,9 @@ export const products: Product[] = [
       { title: "재생 · 재도금 전처리", desc: "기존 도막 · 도금을 벗겨내고 재도금 · 재도장 전 표면을 정리", examples: "재생 부품 처리" },
     ],
     views: [
-      { id: "front", label: "가공 후", image: publicAsset("images/products/sanding/valve-after.jpg"), alt: "샌딩 가공 후 알루미늄 밸브 바디 (실제 사진)" },
-      { id: "side", label: "가공 전", image: publicAsset("images/products/sanding/valve-before.jpg"), alt: "샌딩 가공 전 알루미늄 밸브 바디 (실제 사진)" },
-      { id: "rear", label: "표면", image: publicAsset("images/products/sanding/valve-after-detail.jpg"), alt: "샌딩 후 표면 확대" },
+      { id: "front", label: "가공 후", image: publicAsset("images/products/sanding/bracket-after.jpg"), alt: "샌딩 가공 후 알루미늄 브래킷 (예상 이미지)" },
+      { id: "side", label: "가공 전", image: publicAsset("images/products/sanding/bracket-before.jpg"), alt: "샌딩 가공 전 알루미늄 브래킷 (실제 사진)" },
+      { id: "rear", label: "표면", image: publicAsset("images/products/sanding/bracket-after-detail.jpg"), alt: "샌딩 후 표면 확대" },
     ],
   },
 ];
