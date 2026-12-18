@@ -3517,7 +3517,7 @@ a.business-card:hover {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .ba-panel figcaption {

@@ -205,7 +205,7 @@ export const products: Product[] = [
       { label: "부가 작업", value: "도막 · 도금 제거, 재도금 전처리" },
       { label: "주요 분야", value: "방산 · 광학 · 전장 · 모터 · 자동화 설비" },
     ],
-    specNote: "전 · 후 이미지는 실제 작업 사진에서 부품 하나씩을 잘라낸 것입니다. 결과는 소재와 연마재 조건에 따라 달라질 수 있습니다.",
+    specNote: "전 · 후 이미지는 실제 작업 사진입니다. 결과는 소재와 연마재 조건에 따라 달라질 수 있습니다.",
     beforeAfter: [
       {
         id: "valve-body",
