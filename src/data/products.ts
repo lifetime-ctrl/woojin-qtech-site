@@ -203,14 +203,13 @@ export const products: Product[] = [
       { label: "부가 작업", value: "도막 · 도금 제거, 재도금 전처리" },
       { label: "주요 분야", value: "방산 · 광학 · 전장 · 모터 · 자동화 설비" },
     ],
-    specNote: "전 · 후 비교 이미지는 실제 작업 품목 유형을 바탕으로 만든 3D 예시입니다. 실제 결과는 소재와 연마재 조건에 따라 달라집니다.",
+    specNote: "가공 전은 실제 가공품 사진이며, 가공 후는 샌딩 결과를 가정해 만든 예상 이미지입니다. 실제 결과는 소재와 연마재 조건에 따라 달라집니다.",
     beforeAfter: [
-      { id: "block", label: "블록형 하우징", before: publicAsset("images/products/sanding/block-before.jpg"), after: publicAsset("images/products/sanding/block-after.jpg"), note: "밸브 바디 · 하우징 몸체처럼 보어와 포트가 많은 블록형 부품" },
-      { id: "plate", label: "알루미늄 판재", before: publicAsset("images/products/sanding/plate-before.jpg"), after: publicAsset("images/products/sanding/plate-after.jpg"), note: "포켓 · 홀 가공이 들어간 대형 판재와 전면판" },
-      { id: "heatsink", label: "방열판", before: publicAsset("images/products/sanding/heatsink-before.jpg"), after: publicAsset("images/products/sanding/heatsink-after.jpg"), note: "핀 사이까지 고르게 처리해야 하는 방열판" },
-      { id: "motor", label: "원통형 모터 하우징", before: publicAsset("images/products/sanding/motor-before.jpg"), after: publicAsset("images/products/sanding/motor-after.jpg"), note: "냉각 핀과 플랜지가 있는 모터 · 발전기 하우징" },
-      { id: "tube", label: "튜브 · 경통", before: publicAsset("images/products/sanding/tube-before.jpg"), after: publicAsset("images/products/sanding/tube-after.jpg"), note: "단차와 플랜지가 있는 광학 경통 · 튜브 케이스" },
-      { id: "caps", label: "소형 정밀 부품", before: publicAsset("images/products/sanding/caps-before.jpg"), after: publicAsset("images/products/sanding/caps-after.jpg"), note: "캡 · 노브처럼 수량이 많은 소형 부품을 트레이 단위로 처리" },
+      { id: "weld-manifold", label: "용접 배관", before: publicAsset("images/products/sanding/weld-manifold-before.jpg"), after: publicAsset("images/products/sanding/weld-manifold-after.jpg"), note: "용접 열변색과 산화막이 남은 매니폴드 배관 → 변색 없이 균일한 무광 면" },
+      { id: "plate", label: "알루미늄 판재", before: publicAsset("images/products/sanding/plate-before.jpg"), after: publicAsset("images/products/sanding/plate-after.jpg"), note: "절삭 공구 자국과 반사가 그대로 보이는 판재 → 공구 자국이 고르게 정리된 무광 판재" },
+      { id: "housing", label: "절삭 하우징", before: publicAsset("images/products/sanding/housing-before.jpg"), after: publicAsset("images/products/sanding/housing-after.jpg"), note: "지문 · 미세 흠집이 잘 보이는 광택 가공면 → 도장 · 아노다이징 전처리에 알맞은 균일한 면" },
+      { id: "frame", label: "방열 프레임", before: publicAsset("images/products/sanding/frame-before.jpg"), after: publicAsset("images/products/sanding/frame-after.jpg"), note: "핀이 촘촘한 방열 프레임 → 핀 사이까지 고르게 처리된 무광 질감" },
+      { id: "weld-pipe", label: "용접 파이프", before: publicAsset("images/products/sanding/weld-pipe-before.jpg"), after: publicAsset("images/products/sanding/weld-pipe-after.jpg"), note: "용접부 그을음과 얼룩이 남은 파이프 → 얼룩 없이 깨끗한 무광 표면" },
     ],
     handledItems: [
       { title: "하우징 · 케이스 · 커버", desc: "모터 · 발전기 하우징, 전장품 케이스와 덮개, 광학 하우징, 방폭 바디 · 커버", examples: "몸체 · 덮개 세트 단위 처리" },
@@ -223,9 +222,9 @@ export const products: Product[] = [
       { title: "재생 · 재도금 전처리", desc: "기존 도막 · 도금을 벗겨내고 재도금 · 재도장 전 표면을 정리", examples: "재생 부품 처리" },
     ],
     views: [
-      { id: "front", label: "가공 후", image: publicAsset("images/products/sanding/block-after.jpg"), alt: "샌딩 가공 후 블록형 하우징 (3D 예시)" },
-      { id: "side", label: "가공 전", image: publicAsset("images/products/sanding/block-before.jpg"), alt: "샌딩 가공 전 블록형 하우징 (3D 예시)" },
-      { id: "rear", label: "판재", image: publicAsset("images/products/sanding/plate-after.jpg"), alt: "샌딩 가공 후 알루미늄 판재 (3D 예시)" },
+      { id: "front", label: "가공 후", image: publicAsset("images/products/sanding/weld-manifold-after.jpg"), alt: "샌딩 가공 후 용접 배관 (예상 이미지)" },
+      { id: "side", label: "가공 전", image: publicAsset("images/products/sanding/weld-manifold-before.jpg"), alt: "샌딩 가공 전 용접 배관 (실제 사진)" },
+      { id: "rear", label: "판재", image: publicAsset("images/products/sanding/plate-after.jpg"), alt: "샌딩 가공 후 알루미늄 판재 (예상 이미지)" },
     ],
   },
 ];

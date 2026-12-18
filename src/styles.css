@@ -3162,9 +3162,15 @@ img {
   line-height: 1.7;
 }
 
+.ba-disclaimer {
+  margin: 4px 0 0;
+  color: #8a95a5;
+  font-size: 12px;
+}
+
 .ba-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
 }
