@@ -71,10 +71,10 @@ export function ControlPanel({ p, ry = 0, info, pressed }: { p: V3; ry?: number;
   });
   return (
     <group position={p} rotation={[0, ry, 0]}>
-      <Profile a={[0, 0, 0]} b={[0, 1.0, 0]} w={0.07} />
+      <Profile a={[0, 0, 0]} b={[0, 1.0, 0]} w={0.07} m={M.ivory} />
       <Bx p={[0, 0.01, 0]} s={[0.32, 0.02, 0.32]} m={M.anodDark} />
       <group position={[0, 1.18, 0]} rotation={[-0.35, 0, 0]}>
-        <Bx s={[0.52, 0.4, 0.13]} m={M.alu} />
+        <Bx s={[0.52, 0.4, 0.13]} m={M.ivory} />
         <mesh position={[0, 0.03, 0.066]}>
           <planeGeometry args={[0.36, 0.24]} />
           <meshBasicMaterial map={hmi.tex} toneMapped={false} />

@@ -223,20 +223,20 @@ export default function ConveyorMachine({ clock, mode = "operator" }: { clock: R
         </group>
       ))}
       {!cut && <WindowPanel p={[0, 1.22, 0.55]} w={1.52} h={1.25} />}
-      <WindowPanel p={[0, 1.22, -0.55]} w={1.52} h={1.25} glass={false} m={M.alu} />
+      <WindowPanel p={[0, 1.22, -0.55]} w={1.52} h={1.25} glass={false} m={M.ivory} />
       {!cut && (
         <>
-          <Bx p={[0, 1.86, 0]} s={[1.54, 0.03, 1.12]} m={M.aluSoft} />
+          <Bx p={[0, 1.86, 0]} s={[1.54, 0.03, 1.12]} m={M.ivory2} />
           <NamePlate p={[0, 1.72, 0.565]} w={0.5} h={0.1} />
         </>
       )}
       {[[-0.75, -0.55], [0.75, -0.55], [-0.75, 0.55], [0.75, 0.55]].map(([x, z], i) => (
-        <Profile key={i} a={[x, 0.6, z]} b={[x, 1.87, z]} w={0.05} />
+        <Profile key={i} a={[x, 0.6, z]} b={[x, 1.87, z]} w={0.05} m={M.ivory} />
       ))}
-      <Bx p={[0, 0.6, 0]} s={[1.52, 0.02, 1.1]} m={M.aluSoft} />
+      <Bx p={[0, 0.6, 0]} s={[1.52, 0.02, 1.1]} m={M.ivory2} />
       {/* 호퍼 · 스크류 */}
       <group position={[0, 0.4, 0]} scale={[1, 1, 0.72]}>
-        <mesh rotation={[0, Math.PI / 4, 0]} material={M.aluSoft} castShadow>
+        <mesh rotation={[0, Math.PI / 4, 0]} material={M.ivory2} castShadow>
           <cylinderGeometry args={[1.0, 0.13, 0.4, 4, 1, true]} />
         </mesh>
       </group>
@@ -260,13 +260,13 @@ export default function ConveyorMachine({ clock, mode = "operator" }: { clock: R
       <Bx p={[AIR_X, 1.18, 0]} s={[0.05, 0.04, 0.5]} m={M.chrome} />
 
       {/* 사이클론 · 집진기 */}
-      <Cy p={[0, 1.98, 0]} rad={0.06} rad2={0.22} h={0.24} m={M.alu} seg={40} />
-      <Cy p={[0, 2.3, 0]} rad={0.22} h={0.4} m={M.alu} seg={40} />
+      <Cy p={[0, 1.98, 0]} rad={0.06} rad2={0.22} h={0.24} m={M.ivory} seg={40} />
+      <Cy p={[0, 2.3, 0]} rad={0.22} h={0.4} m={M.ivory} seg={40} />
       <Pipe a={[0, 2.5, 0]} b={[0, 2.75, 0]} rad={0.08} />
       <Pipe a={[0, 2.75, 0.05]} b={[0, 2.75, -1.3]} rad={0.08} />
       <Pipe a={[-0.05, 2.75, -1.25]} b={[0.65, 2.75, -1.25]} rad={0.08} />
       <Pipe a={[0.6, 2.8, -1.25]} b={[0.6, 2.0, -1.25]} rad={0.08} />
-      <Bx p={[0.6, 1.0, -1.25]} s={[0.62, 1.6, 0.62]} m={M.aluSoft} />
+      <Bx p={[0.6, 1.0, -1.25]} s={[0.62, 1.6, 0.62]} m={M.ivory} />
       <Cy p={[0.6, 1.9, -1.25]} rad={0.2} h={0.2} m={M.anodBlue} />
 
       <ControlPanel p={[1.12, 0, 0.82]} ry={-0.35} info={info} />

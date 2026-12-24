@@ -49,6 +49,16 @@ export const M = {
   get profile() {
     return once("profile", () => new THREE.MeshStandardMaterial({ color: "#b8c0c8", metalness: 0.9, roughness: 0.42, envMapIntensity: 1 }));
   },
+  /* 도장 색상: 몸통 아이보리 · 문/프레임 파랑 */
+  get ivory() {
+    return once("ivory", () => new THREE.MeshPhysicalMaterial({ color: "#efe9d8", metalness: 0.05, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }));
+  },
+  get ivory2() {
+    return once("ivory2", () => new THREE.MeshPhysicalMaterial({ color: "#e3dcc8", metalness: 0.05, roughness: 0.5, clearcoat: 0.2 }));
+  },
+  get blue() {
+    return once("blue", () => new THREE.MeshPhysicalMaterial({ color: "#1f58c8", metalness: 0.15, roughness: 0.38, clearcoat: 0.45, clearcoatRoughness: 0.25 }));
+  },
   get anodDark() {
     return once("anodDark", () => new THREE.MeshStandardMaterial({ color: "#3d434b", metalness: 0.85, roughness: 0.38 }));
   },
@@ -96,7 +106,7 @@ export function setFinish(m: THREE.MeshStandardMaterial, f: number) {
 /* ---------- 도형 ---------- */
 type Common = { p?: V3; r?: V3; m?: THREE.Material; shadow?: boolean; children?: ReactNode };
 
-export function Bx({ p = [0, 0, 0], s, r, m = M.alu, shadow = true }: Common & { s: V3 }) {
+export function Bx({ p = [0, 0, 0], s, r, m = M.ivory, shadow = true }: Common & { s: V3 }) {
   return (
     <mesh position={p} rotation={r} material={m} castShadow={shadow} receiveShadow>
       <boxGeometry args={s} />
@@ -113,7 +123,7 @@ export function Cy({ p = [0, 0, 0], rad, rad2, h, r, m = M.alu, seg = 32, shadow
 }
 
 /** 알루미늄 압출 프로파일 (두 점 사이) */
-export function Profile({ a, b, w = 0.045, m = M.profile }: { a: V3; b: V3; w?: number; m?: THREE.Material }) {
+export function Profile({ a, b, w = 0.045, m = M.blue }: { a: V3; b: V3; w?: number; m?: THREE.Material }) {
   const va = new THREE.Vector3(...a);
   const vb = new THREE.Vector3(...b);
   const len = va.distanceTo(vb);
@@ -149,7 +159,7 @@ export function Pipe({ a, b, rad = 0.05, m = M.alu }: { a: V3; b: V3; rad?: numb
 }
 
 /** 관찰창 패널: 알루미늄 테두리 + 유리 (XY 평면, 두께는 z) */
-export function WindowPanel({ p, w, h, r, frame = 0.06, glass = true, m = M.alu }: { p: V3; w: number; h: number; r?: V3; frame?: number; glass?: boolean; m?: THREE.Material }) {
+export function WindowPanel({ p, w, h, r, frame = 0.06, glass = true, m = M.blue }: { p: V3; w: number; h: number; r?: V3; frame?: number; glass?: boolean; m?: THREE.Material }) {
   const t = 0.02;
   return (
     <group position={p} rotation={r}>

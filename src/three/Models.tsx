@@ -28,9 +28,9 @@ function NeedleGrinder() {
       {[[-0.45, -0.3], [0.45, -0.3], [-0.45, 0.3], [0.45, 0.3]].map(([x, z], i) => (
         <Cy key={i} p={[x, 0.04, z]} rad={0.04} h={0.08} m={M.rubber} />
       ))}
-      <Bx p={[0, 0.48, 0]} s={[1.05, 0.8, 0.72]} m={M.alu} />
-      <WindowPanel p={[-0.24, 0.5, 0.362]} w={0.46} h={0.62} glass={false} m={M.aluSoft} />
-      <WindowPanel p={[0.25, 0.5, 0.362]} w={0.46} h={0.62} glass={false} m={M.aluSoft} />
+      <Bx p={[0, 0.48, 0]} s={[1.05, 0.8, 0.72]} m={M.ivory} />
+      <WindowPanel p={[-0.24, 0.5, 0.362]} w={0.46} h={0.62} glass={false} m={M.blue} />
+      <WindowPanel p={[0.25, 0.5, 0.362]} w={0.46} h={0.62} glass={false} m={M.blue} />
       <Bx p={[0, 0.9, 0]} s={[1.1, 0.04, 0.76]} m={M.anodDark} />
       {/* 스핀들 헤드 */}
       <group position={[-0.25, 1.08, 0.05]}>
@@ -108,7 +108,7 @@ function AutoLoader() {
         </group>
       </group>
       {/* 체인 컨베이어 */}
-      <Bx p={[-0.55, 0.62, 0.17]} s={[0.5, 0.06, 0.28]} m={M.alu} />
+      <Bx p={[-0.55, 0.62, 0.17]} s={[0.5, 0.06, 0.28]} m={M.ivory} />
       <group ref={chain}>
         {Array.from({ length: 4 }, (_, i) => (
           <mesh key={i} position={[-0.7 + i * 0.12, 0.69, 0.17]} material={mat} castShadow>
@@ -118,7 +118,7 @@ function AutoLoader() {
       </group>
       <Profile a={[-0.55, 0, 0.17]} b={[-0.55, 0.6, 0.17]} w={0.05} />
       {/* 설비 투입 지그 */}
-      <Bx p={[0.55, 0.45, 0.17]} s={[0.4, 0.9, 0.4]} m={M.aluSoft} />
+      <Bx p={[0.55, 0.45, 0.17]} s={[0.4, 0.9, 0.4]} m={M.ivory} />
       <Cy p={[0.55, 0.92, 0.17]} rad={0.08} h={0.04} m={M.chrome} />
       <mesh position={[0.55, 0.97, 0.17]} material={done}>
         <cylinderGeometry args={[0.045, 0.045, 0.06, 24]} />
@@ -136,15 +136,15 @@ function Cabinet() {
       {[[-0.45, -0.35], [0.45, -0.35], [-0.45, 0.3], [0.45, 0.3]].map(([x, z], i) => (
         <Profile key={i} a={[x, 0, z]} b={[x, 0.78, z]} w={0.05} />
       ))}
-      <mesh position={[0, 0.62, -0.03]} rotation={[0, Math.PI / 4, 0]} material={M.aluSoft}>
+      <mesh position={[0, 0.62, -0.03]} rotation={[0, Math.PI / 4, 0]} material={M.ivory2}>
         <cylinderGeometry args={[0.6, 0.1, 0.32, 4, 1, true]} />
       </mesh>
-      <Bx p={[0, 1.15, -0.1]} s={[0.98, 0.74, 0.55]} m={M.alu} />
+      <Bx p={[0, 1.15, -0.1]} s={[0.98, 0.74, 0.55]} m={M.ivory} />
       {/* 경사 관찰창 */}
       <group position={[0, 1.36, 0.25]} rotation={[-0.55, 0, 0]}>
         <WindowPanel p={[0, 0, 0]} w={0.98} h={0.42} />
       </group>
-      <Bx p={[0, 0.96, 0.2]} s={[0.98, 0.36, 0.02]} m={M.alu} />
+      <Bx p={[0, 0.96, 0.2]} s={[0.98, 0.36, 0.02]} m={M.blue} />
       {[-0.22, 0.22].map((x) => (
         <group key={x}>
           <Cy p={[x, 0.98, 0.23]} rad={0.08} h={0.06} r={[Math.PI / 2, 0, 0]} m={M.rubber} />
@@ -156,7 +156,7 @@ function Cabinet() {
         <meshStandardMaterial ref={lamp} color="#ffffff" emissive="#eaf4ff" emissiveIntensity={1.2} />
       </mesh>
       {/* 집진기 */}
-      <Bx p={[0.82, 0.75, -0.15]} s={[0.4, 1.5, 0.4]} m={M.aluSoft} />
+      <Bx p={[0.82, 0.75, -0.15]} s={[0.4, 1.5, 0.4]} m={M.ivory} />
       <Cy p={[0.82, 1.56, -0.15]} rad={0.13} h={0.12} m={M.anodBlue} />
       <Pipe a={[0.48, 1.4, -0.15]} b={[0.62, 1.4, -0.15]} rad={0.06} />
       <Bx p={[0, 0.03, 0.42]} s={[0.22, 0.04, 0.16]} m={M.anodDark} />

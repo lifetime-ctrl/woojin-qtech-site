@@ -139,7 +139,7 @@ export default function Home() {
         <Link to="/simulation" className="tile tile-sim">
           <p className="kicker">SIMULATION</p>
           <h3>기계가 일하는 모습을 미리 보세요</h3>
-          <p>알루미늄 장비와 가상 작업자로 투입부터 배출까지 한 사이클을 재생합니다.</p>
+          <p>실제 장비 색상의 3D 장비와 가상 작업자로 투입부터 배출까지 한 사이클을 재생합니다.</p>
           <span className="go">시뮬레이션 보기 →</span>
         </Link>
         <Link to="/contact" className="tile tile-contact">

@@ -235,7 +235,7 @@ export default function IndexMachine({ clock, mode = "operator" }: { clock: Reac
       <Profile a={[-0.4, TABLE_Y - 0.1, 0.72]} b={[0.4, TABLE_Y - 0.1, 0.72]} w={0.05} />
 
       {/* ===== 호퍼 · 스크류 ===== */}
-      <mesh position={[0, 0.63, -0.25]} rotation={[0, Math.PI / 4, 0]} material={M.aluSoft} castShadow receiveShadow>
+      <mesh position={[0, 0.63, -0.25]} rotation={[0, Math.PI / 4, 0]} material={M.ivory2} castShadow receiveShadow>
         <cylinderGeometry args={[1.0, 0.14, 0.56, 4, 1, true]} />
       </mesh>
       <Cy p={[0, 0.62, 0]} rad={0.05} h={0.66} m={M.chrome} />
@@ -276,7 +276,7 @@ export default function IndexMachine({ clock, mode = "operator" }: { clock: Reac
       {doorAngles.map((a, i) => (
         <group key={i} ref={(g) => (doors.current[i] = g)} position={[0, TABLE_Y + 0.29, 0]}>
           <group position={[0.45 * Math.sin(a), 0, 0.45 * Math.cos(a)]} rotation={[0, a, 0]}>
-            <Bx s={[0.02, 0.56, 0.68]} m={cut ? M.ghost : M.alu} shadow={!cut} />
+            <Bx s={[0.02, 0.56, 0.68]} m={cut ? M.ghost : M.blue} shadow={!cut} />
             <mesh position={[0.012, 0.05, 0]} rotation={[0, Math.PI / 2, 0]} material={M.glass}>
               <planeGeometry args={[0.42, 0.28]} />
             </mesh>
@@ -298,16 +298,16 @@ export default function IndexMachine({ clock, mode = "operator" }: { clock: Reac
         <>
           <Bx p={[0, 1.79, 0.39]} s={[1.35, 0.52, 0.02]} />
           <NamePlate p={[0, 1.86, 0.402]} w={0.62} h={0.13} />
-          <Bx p={[0, 2.06, -0.28]} s={[1.94, 0.03, 1.38]} m={M.aluSoft} />
+          <Bx p={[0, 2.06, -0.28]} s={[1.94, 0.03, 1.38]} m={M.ivory2} />
           {/* 쐐기 천장 */}
-          <mesh position={[0, 1.53, 0]} rotation={[-Math.PI / 2, 0, 0]} material={M.aluSoft}>
+          <mesh position={[0, 1.53, 0]} rotation={[-Math.PI / 2, 0, 0]} material={M.ivory2}>
             <shapeGeometry args={[new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.69, -0.4), new THREE.Vector2(-0.69, -0.4)])]} />
           </mesh>
         </>
       )}
       {/* 모서리 프로파일 */}
       {[[-0.95, -0.95], [0.95, -0.95], [-0.95, 0.39], [0.95, 0.39]].map(([x, z], i) => (
-        <Profile key={i} a={[x, TABLE_Y - 0.02, z]} b={[x, 2.07, z]} w={0.05} />
+        <Profile key={i} a={[x, TABLE_Y - 0.02, z]} b={[x, 2.07, z]} w={0.05} m={M.ivory} />
       ))}
 
       {/* ===== 노즐 · 오실레이터 ===== */}
@@ -328,16 +328,16 @@ export default function IndexMachine({ clock, mode = "operator" }: { clock: Reac
       <Pipe a={[airPos[0], airPos[1], airPos[2]]} b={[airPos[0], 2.05, airPos[2]]} rad={0.012} m={M.chrome} />
 
       {/* ===== 사이클론 · 집진기 ===== */}
-      <Cy p={[0.55, 2.5, -0.6]} rad={0.22} h={0.4} m={M.alu} seg={40} />
-      <Cy p={[0.55, 2.18, -0.6]} rad={0.22} rad2={0.06} h={0.24} m={M.alu} seg={40} />
+      <Cy p={[0.55, 2.5, -0.6]} rad={0.22} h={0.4} m={M.ivory} seg={40} />
+      <Cy p={[0.55, 2.18, -0.6]} rad={0.22} rad2={0.06} h={0.24} m={M.ivory} seg={40} />
       <Cy p={[0.55, 2.72, -0.6]} rad={0.09} h={0.06} m={M.anodDark} />
       <Pipe a={[0.55, 2.7, -0.6]} b={[0.55, 2.95, -0.6]} rad={0.08} />
       <Pipe a={[0.5, 2.95, -0.6]} b={[1.6, 2.95, -0.6]} rad={0.08} />
       <Pipe a={[1.55, 3.0, -0.6]} b={[1.55, 2.12, -0.6]} rad={0.08} />
-      <Bx p={[1.55, 1.05, -0.6]} s={[0.62, 1.6, 0.62]} m={M.aluSoft} />
-      <WindowPanel p={[1.55, 1.25, -0.285]} w={0.5} h={0.9} glass={false} m={M.alu} />
+      <Bx p={[1.55, 1.05, -0.6]} s={[0.62, 1.6, 0.62]} m={M.ivory} />
+      <WindowPanel p={[1.55, 1.25, -0.285]} w={0.5} h={0.9} glass={false} m={M.blue} />
       <Cy p={[1.55, 2.0, -0.6]} rad={0.2} h={0.22} m={M.anodBlue} />
-      <mesh position={[1.55, 0.18, -0.6]} rotation={[0, Math.PI / 4, 0]} material={M.aluSoft}>
+      <mesh position={[1.55, 0.18, -0.6]} rotation={[0, Math.PI / 4, 0]} material={M.ivory2}>
         <cylinderGeometry args={[0.44, 0.1, 0.25, 4]} />
       </mesh>
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz], i) => (
@@ -413,7 +413,7 @@ export function Cart({ p, r = 0, children, label }: { p: V3; r?: number; childre
     <group position={p} rotation={[0, r, 0]}>
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz], i) => (
         <group key={i}>
-          <Profile a={[sx * 0.24, 0.06, sz * 0.2]} b={[sx * 0.24, top, sz * 0.2]} w={0.035} />
+          <Profile a={[sx * 0.24, 0.06, sz * 0.2]} b={[sx * 0.24, top, sz * 0.2]} w={0.035} m={M.profile} />
           <Cy p={[sx * 0.24, 0.035, sz * 0.2]} rad={0.035} h={0.025} r={[Math.PI / 2, 0, 0]} m={M.rubber} />
         </group>
       ))}
