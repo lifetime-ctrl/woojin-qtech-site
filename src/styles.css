@@ -223,6 +223,7 @@ a.ccard:hover { border-color: var(--acc); }
 .sim-view canvas { touch-action: none; }
 .sim-hud { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
 .sim-hud .btn { background: #0d1116cc; backdrop-filter: blur(6px); }
+.sim-tact { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding-left: 10px; border-left: 1px solid var(--line2); font-size: 12.5px; color: var(--mut); font-weight: 600; }
 .sim-help { position: absolute; right: 14px; bottom: 12px; font-size: 11.5px; color: var(--dim); }
 .sim-side { border: 1px solid var(--line); border-radius: 22px; background: var(--card); padding: 24px; display: flex; flex-direction: column; }
 .sim-mode { font-weight: 800; font-size: 18px; }
