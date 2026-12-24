@@ -1,71 +1,47 @@
 import { useEffect } from "react";
-import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
-import SiteFooter from "./components/SiteFooter";
-import SiteHeader from "./components/SiteHeader";
-import HomePage from "./pages/HomePage";
-import CompanyPage from "./pages/CompanyPage";
-import ContactPage from "./pages/ContactPage";
-import InformationPage from "./pages/InformationPage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import ProductsPage from "./pages/ProductsPage";
-import QuotePage from "./pages/QuotePage";
-import TechnologyPage from "./pages/TechnologyPage";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Company from "./pages/Company";
+import Products from "./pages/Products";
+import Simulation from "./pages/Simulation";
+import Contact from "./pages/Contact";
 
-const pageNames: Record<string, string> = {
+const TITLES: Record<string, string> = {
   "/company": "회사소개",
-  "/technology": "기술소개",
-  "/contact": "제품 문의",
-  "/quote": "견적문의",
+  "/products": "제품소개",
+  "/simulation": "시뮬레이션",
+  "/contact": "문의사항",
 };
 
 function RouteEffects() {
-  const { pathname } = useLocation();
-
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const pageTitle =
-      pathname === "/"
-        ? "우진큐앤텍 | 표면처리 자동화 솔루션"
-        : pathname.startsWith("/products/")
-          ? "제품 상세 | 우진큐앤텍"
-          : pathname === "/products"
-            ? "제품소개 | 우진큐앤텍"
-            : `${pageNames[pathname] ?? pathname.slice(1).toUpperCase()} | 우진큐앤텍`;
-    document.title = pageTitle;
-  }, [pathname]);
-
+    if (!hash) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    document.title = TITLES[pathname] ? `${TITLES[pathname]} | 우진큐앤텍 홍보관` : "우진큐앤텍 홍보관 | 표면처리 자동화 솔루션";
+    document.body.dataset.page = pathname.split("/")[1] || "home";
+  }, [pathname, hash]);
   return null;
 }
 
-function SiteRoutes() {
+export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <RouteEffects />
-      <SiteHeader />
+      <Header />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/products/:slug" element={<ProductDetailPage />} />
-        <Route path="/company" element={<CompanyPage />} />
-        <Route path="/technology" element={<TechnologyPage />} />
-        <Route path="/quote" element={<QuotePage />} />
-        <Route path="/simulation" element={<Navigate to="/quote" replace />} />
-        <Route path="/customer" element={<Navigate to="/quote" replace />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/404" element={<InformationPage />} />
-        <Route path="*" element={<InformationPage />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/company" element={<Company />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/products/:slug" element={<Navigate to="/products" replace />} />
+        <Route path="/simulation" element={<Simulation />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/quote" element={<Navigate to="/contact" replace />} />
+        <Route path="/technology" element={<Navigate to="/simulation" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <SiteFooter />
+      <Footer />
     </BrowserRouter>
   );
-}
-
-export default function App() {
-  return <SiteRoutes />;
 }

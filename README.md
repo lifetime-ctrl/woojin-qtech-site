@@ -1,6 +1,27 @@
-# 우진큐앤텍 홈페이지
+# 우진큐앤텍 홍보관
 
-React, TypeScript, Vite, Tailwind CSS, Three.js 기반의 반응형 홈페이지입니다.
+거래처 홍보 메일 · 쇼룸용 사이트입니다. React · TypeScript · Vite · Three.js(react-three-fiber) 기반이며, `main` 브랜치에 올리면 GitHub Actions가 빌드해 GitHub Pages에 자동 배포합니다.
+
+- 주소: https://lifetime-ctrl.github.io/woojin-qtech-site/
+
+## 메뉴
+
+| 경로 | 내용 |
+| --- | --- |
+| `/` | 메인 — 제품이 들어 있는 3D 유리 볼. → 버튼 · 키보드 화살표 · 스와이프로 다음 제품 |
+| `/company` | 회사소개 — 사업 분야, 제작 과정, 비전, 오시는 길 |
+| `/products` | 제품소개 — 6개 제품, 회전 3D 모델 · 사진 · 사양 |
+| `/simulation` | 시뮬레이션 — 알루미늄 장비 + 가상 작업자 (`?m=index` 또는 `?m=conveyor`, `&v=operator` 또는 `&v=machine`) |
+| `/contact` | 문의사항 — 입력한 내용으로 메일 프로그램을 열어 wj0115@daum.net 으로 보냄 |
+
+## 내용 고치기
+
+- 회사 연락처: `src/data/company.ts`
+- 제품 이름 · 설명 · 사양 · 사진: `src/data/products.ts` (사진은 `public/images/products/`)
+- 회사소개 문구: `src/data/business.ts`
+- 3D 모델: `src/three/` (IndexMachine · ConveyorMachine · Models)
+
+사양은 납품 장비 사용 설명서에서 확인된 값만 적었습니다. 확인되지 않은 수치는 임의로 넣지 마세요.
 
 ## 실행
 
@@ -9,29 +30,4 @@ npm install
 npm run dev
 ```
 
-프로덕션 빌드와 타입 검사는 다음 명령으로 실행합니다.
-
-```bash
-npm run build
-```
-
-## GitHub Pages 배포
-
-`main` 브랜치에 변경 사항을 푸시하면 GitHub Actions가 사이트를 빌드하고 Pages에 배포합니다. 저장소 하위 경로에서 라우팅과 이미지가 정상 동작하도록 배포 경로는 `.github/workflows/deploy.yml`에서 설정합니다. 새 제품 저장소에서는 `VITE_BASE_PATH` 값을 해당 저장소 경로로 바꿔 주세요.
-
-개발 서버가 종료되면 기존 localhost 주소는 더 이상 열리지 않습니다. 프로젝트 폴더의 터미널에서 `npm run dev`를 다시 실행하고, 표시되는 `Local` 주소를 브라우저에서 열어 주세요. `npm run dev`를 실행한 터미널을 닫으면 개발 미리보기도 종료됩니다.
-
-## 제품 이미지
-
-제품 데이터와 화면 표시는 `src/data/products.ts`에서 관리합니다. 제품별 정면·측면·후면 이미지 경로는 `public/images/products/` 아래에 있습니다.
-
-- `index/`: 인덱스 샌드블라스트 렌더링
-- `conveyor/`: 컨베어 샌드블라스트 렌더링
-
-추가 제품은 데이터 파일에 제품 정보와 이미지 경로를 등록하고, 이미지 파일을 제품별 폴더에 추가하면 목록과 상세 화면에 표시됩니다. 현재 뷰어는 드래그 회전과 확대/축소를 지원하는 웹 시각화 모델이며, 기준 방향 선택과 자동 회전 기능도 제공합니다.
-
-제품 목록의 컨베어 썸네일은 작업장 사진 대신 회전 가능한 3D 미리보기를 사용합니다. 이 웹 모델은 제공된 실제 사진을 참고한 근사 시각화이며, 고객 프로젝트 CAD 도면의 정확한 형상이나 치수를 보증하지 않습니다.
-
-회사 연락처는 `src/data/company.ts`에서 관리합니다. 제품 사양과 온라인 문의 접수 기능은 확인 가능한 최신 자료가 준비되기 전까지 임의로 채우거나 접수 완료로 표시하지 않습니다.
-
-컨베어 장비 상세 화면에는 제공된 실제 사진을 함께 표시합니다. 제품 3D 시각화는 사진과 제공 렌더링을 참고해 구성한 웹용 근사 모델이며, 정밀 CAD 형상을 보증하지 않습니다. GLB/GLTF 모델이 준비되면 `src/components/EquipmentViewer.tsx`의 시각화를 실제 모델 로더로 교체할 수 있습니다.
+3D 화면은 이해를 돕기 위한 웹 시각화이며 실제 장비의 정밀 형상 · 치수를 보증하지 않습니다.
