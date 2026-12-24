@@ -9,7 +9,7 @@ export const strengths = [
 
 export const businessAreas = [
   { en: "SURFACE TREATMENT", t: "표면처리 자동화", d: "인덱스 · 컨베어 타입 샌드블라스트로 표면 청정, 바리 제거, 표면처리를 자동화합니다." },
-  { en: "CUSTOM MACHINERY", t: "전용기 제작", d: "방전침 가공기처럼 고객 공정에 꼭 맞는 전용 설비를 설계 · 제작합니다." },
+  { en: "CUSTOM MACHINERY", t: "전용기 제작", d: "고객 공정에 꼭 맞는 전용 설비를 설계 · 제작합니다." },
   { en: "AUTOMATION", t: "로딩 · 이송 자동화", d: "서보 · 액추에이터 · 컨베이어로 투입과 배출을 무인화합니다." },
   { en: "CONTROL", t: "PLC · HMI 제어", d: "PLC와 터치스크린, 센서로 작업 조건 저장, 인터록, 자동 운전을 구성합니다." },
   { en: "FINISHING", t: "샌딩 임가공", d: "자체 장비로 시제품부터 양산 부품까지 표면처리를 직접 수행합니다." },

@@ -33,7 +33,7 @@ export default function Products() {
       <section className="pg-hero wrap">
         <p className="kicker">PRODUCTS</p>
         <h1>
-          우진큐앤텍이 만드는 <em>6가지</em>
+          우진큐앤텍이 만드는 <em>5가지</em>
         </h1>
         <p className="lead">표면처리 자동화 설비부터 전용기, 로딩 자동화, 샌딩 임가공까지. 모든 장비는 고객 제품과 생산량에 맞춰 제작합니다.</p>
         <nav className="chips">

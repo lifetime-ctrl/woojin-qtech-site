@@ -92,26 +92,8 @@ export const products: Product[] = [
     simulation: "conveyor",
   },
   {
-    slug: "needle",
-    no: "03",
-    name: "방전침 가공기",
-    englishName: "EDM NEEDLE GRINDING M/C",
-    category: "정밀 가공 설비",
-    model: "needle",
-    tagline: "끝단 하나까지 같은 모양으로",
-    summary:
-      "콜렛으로 방전침을 물고 다이아몬드 휠로 끝단을 연삭하는 전용 가공기입니다. 콜렛 전진 위치와 휠 보정 깊이, 드레싱 주기를 조절해 결 모양 · 광택 · 끝단 형상을 일정하게 맞춥니다.",
-    features: [
-      "콜렛 척킹 + 다이아몬드 휠 연삭",
-      "콜렛 전진 위치 · 휠 보정 깊이 설정",
-      "드레싱으로 휠 상태 유지",
-      "고객 공정에 맞춘 호기별 맞춤 제작",
-    ],
-    note: "고객사 공정에 맞춰 제작하는 전용기입니다. 사양은 문의해 주세요.",
-  },
-  {
     slug: "loader",
-    no: "04",
+    no: "03",
     name: "오토로딩 시스템",
     englishName: "AUTO LOADING SYSTEM",
     category: "공정 자동화",
@@ -129,7 +111,7 @@ export const products: Product[] = [
   },
   {
     slug: "cabinet",
-    no: "05",
+    no: "04",
     name: "수동 · 직압식 샌드블라스트",
     englishName: "MANUAL BLAST CABINET",
     category: "표면처리 설비",
@@ -147,7 +129,7 @@ export const products: Product[] = [
   },
   {
     slug: "sanding",
-    no: "06",
+    no: "05",
     name: "샌딩 임가공",
     englishName: "SANDBLAST FINISHING SERVICE",
     category: "가공 서비스",
